@@ -10,8 +10,10 @@ Pipeline de video con:
 
 ```
 scripts/
-  cut_video.sh      # Cortes con FFmpeg
-  generate_captions.sh  # Subtítulos con Whisper
+  cut_video.sh              # Cortes con FFmpeg
+  hyperframe_animate.sh     # Render de proyectos HyperFrames
+  generate_captions.sh      # Subtítulos con Whisper
+  pipeline.sh               # Pipeline de ejemplo
 examples/
   README.md
 ```
@@ -20,7 +22,7 @@ examples/
 
 - Node.js 22+
 - FFmpeg
-- Python + openai-whisper
+- Python + openai-whisper (`pip install openai-whisper`)
 - HyperFrames CLI: `npx hyperframes`
 
 ## Uso básico
@@ -35,7 +37,14 @@ examples/
    ./scripts/generate_captions.sh video.mp4
    ```
 
-3. Para HyperFrames, crea un proyecto:
+3. Crear y renderizar un proyecto HyperFrames:
    ```bash
-   npx hyperframes init mi-animacion
+   npx hyperframes init examples/mi-animacion
+   # Edita examples/mi-animacion/index.html
+   ./scripts/hyperframe_animate.sh examples/mi-animacion/
+   ```
+
+4. Pipeline de ejemplo:
+   ```bash
+   ./scripts/pipeline.sh video.mp4 00:00:05 00:00:25 mi-video
    ```
